@@ -144,6 +144,23 @@
                             <div class="mt-1.5 text-sm text-red-600">{{ form_errors(form.message) }}</div>
                         </div>
 
+                        <div data-controller="file-input">
+                            {{ form_label(form.attachment, null, {label_attr: {class: 'block text-sm font-medium text-neutral-700 mb-1.5'}}) }}
+                            {{ form_widget(form.attachment, {attr: {class: 'sr-only', accept: 'image/jpeg,image/png,image/webp,image/gif', 'data-file-input-target': 'input', 'data-action': 'change->file-input#update'}}) }}
+                            <div class="flex items-center gap-3">
+                                <button
+                                    type="button"
+                                    data-action="file-input#select"
+                                    class="shrink-0 px-4 py-2.5 text-sm font-semibold bg-amber-50 text-amber-700 border border-amber-200 rounded-lg hover:bg-amber-100 transition"
+                                >
+                                    Choisir une image
+                                </button>
+                                <span data-file-input-target="label" class="text-sm text-neutral-400 truncate">Aucun fichier sélectionné</span>
+                            </div>
+                            <p class="mt-1.5 text-xs text-neutral-400">JPG, PNG, WebP ou GIF — 5 Mo max</p>
+                            <div class="mt-1.5 text-sm text-red-600">{{ form_errors(form.attachment) }}</div>
+                        </div>
+
                         <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4 pt-2">
                             <button
                                 type="submit"

@@ -10,6 +10,7 @@ use App\Service\ContactMailer;
 use App\Service\RecaptchaService;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
+use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
@@ -42,9 +43,10 @@ final class ContactController extends AbstractController
                 ]);
             }
 
-            /** @var array{name: string, email: string, subject: string, message: string} $data */
+            /** @var array{name: string, email: string, subject: string, message: string, attachment: UploadedFile|null} $data */
             $data = $form->getData();
-            $contactMailer->sendContactMessage($data);
+            $attachment = $data['attachment'] instanceof UploadedFile ? $data['attachment'] : null;
+            $contactMailer->sendContactMessage($data, $attachment);
 
             $this->addFlash('success', 'Votre message a ete envoye. Nous vous repondrons dans les meilleurs delais.');
 

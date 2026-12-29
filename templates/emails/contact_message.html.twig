@@ -4,3 +4,7 @@
 <p><strong>Sujet:</strong> {{ data.subject }}</p>
 <hr>
 <p>{{ data.message|nl2br }}</p>
+{% if hasAttachment %}
+<hr>
+<p><em>📎 Une image est jointe à cet email.</em></p>
+{% endif %}
